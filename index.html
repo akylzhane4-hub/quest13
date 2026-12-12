@@ -45,6 +45,7 @@ img{display:block;max-width:100%}
 [data-dec] .c{opacity:0}
 html.rm [data-dec] .c{opacity:1}
 .ic{width:1.05em;height:1.05em;vertical-align:-.17em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;display:inline-block}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:fixed;left:12px;top:-60px;z-index:300;background:var(--text);color:#111;padding:10px 14px}
 .skip:focus{top:12px}
 
@@ -493,13 +494,13 @@ PANELS.forEach(function(p,i){
 
 /* ---------- скрембл ---------- */
 var CH='013';
-function split(el){if(el._sp)return;el._sp=1;
+function split(el){if(el._sp)return;el._sp=1;var sr=document.createElement('span');sr.className='sr';sr.textContent=el.textContent.replace(/\s+/g,' ').trim();
   (function walk(n){Array.prototype.slice.call(n.childNodes).forEach(function(x){
     if(x.nodeType===3){var t=x.textContent;if(!t.trim()){return}var f=document.createDocumentFragment();
       t.split(/(\s+)/).forEach(function(part){if(!part)return;if(/^\s+$/.test(part)){f.appendChild(document.createTextNode(' '));return}
-        var w=document.createElement('span');w.className='w';part.split('').forEach(function(ch){var c=document.createElement('span');c.className='c';c.textContent=ch;c.dataset.o=ch;w.appendChild(c)});f.appendChild(w)});
+        var w=document.createElement('span');w.className='w';w.setAttribute('aria-hidden','true');part.split('').forEach(function(ch){var c=document.createElement('span');c.className='c';c.textContent=ch;c.dataset.o=ch;w.appendChild(c)});f.appendChild(w)});
       x.parentNode.replaceChild(f,x)}
-    else if(x.nodeType===1&&x.tagName!=='svg'&&x.tagName!=='BR'&&x.tagName!=='IMG')walk(x)})})(el)}
+    else if(x.nodeType===1&&x.tagName!=='svg'&&x.tagName!=='BR'&&x.tagName!=='IMG')walk(x)})})(el);if(sr.textContent)el.appendChild(sr)}
 function chars(el){return $$('.c',el)}
 function decode(el,st,rd,dur){split(el);var cs=chars(el);if(RM){cs.forEach(function(c){c.style.opacity=1;c.textContent=c.dataset.o});return}
   st=st||.03;rd=rd==null?.2:rd;var t0=performance.now();cs.forEach(function(c){c.style.opacity=0});
