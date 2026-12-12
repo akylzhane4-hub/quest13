@@ -82,9 +82,9 @@ html.rm [data-dec] .c{opacity:1}
 .pill a{display:flex;align-items:center}
 .pill a:hover{color:var(--accent)}
 .pill svg{width:17px;height:17px;fill:currentColor}
-#bub{position:fixed;left:0;top:0;z-index:90;pointer-events:none;opacity:0;transform-origin:0 0;scale:.6;transition:opacity .35s,scale .45s cubic-bezier(.2,.9,.25,1.2)}
-#bub span{display:flex;align-items:center;gap:8px;margin:18px 0 0 18px;padding:9px 14px;border:1px solid rgba(255,43,43,.7);background:rgba(11,8,9,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:var(--small);letter-spacing:.06em;white-space:nowrap}
-#bub span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+#bub{position:fixed;left:0;top:0;z-index:400;pointer-events:none;opacity:0;transform-origin:0 0;scale:.6;transition:opacity .35s,scale .45s cubic-bezier(.2,.9,.25,1.2)}
+#bub>span{display:flex;align-items:center;gap:8px;margin:18px 0 0 18px;padding:9px 14px;border:1px solid rgba(255,43,43,.7);background:rgba(11,8,9,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:var(--small);letter-spacing:.06em;white-space:nowrap}
+#bub>span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
 #bub.on{opacity:1;scale:1}
 
 /* hero */
@@ -276,6 +276,34 @@ html.rm .rv{opacity:1;transform:none}
 .hph{transition:opacity .55s ease,filter .55s ease}
 .hph.fo{opacity:0;filter:blur(6px) brightness(1.6)}
 .btn,.carnav button,.ptabs button,.dd a,.cts a,.ncta,.pill a{transition:background-color .35s,color .35s,border-color .35s}
+.cell{cursor:pointer}
+.tape{transition:box-shadow .6s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.cell.sel:hover .tape{transform:translateY(-10px)}
+.cell .pst{transition:filter .5s}
+.cell:not(.sel) .pst{filter:brightness(.55)}
+.cell.sel:hover .vbot em{animation:blink 1s steps(1) infinite}
+.cact{flex-wrap:wrap;align-items:center}
+.cact>span{flex-basis:100%;margin-top:2px}
+#qd{border:0;padding:0;margin:auto;max-width:min(980px,94vw);width:100%;max-height:92vh;background:#0e0b0b;color:var(--text);box-shadow:0 0 0 1px rgba(242,237,230,.16),0 40px 120px rgba(0,0,0,.8);overflow:auto;opacity:0;transform:translateY(24px) scale(.98);transition:opacity .45s,transform .55s cubic-bezier(.2,.7,.2,1)}
+#qd.show{opacity:1;transform:none}
+#qd::backdrop{background:rgba(5,3,3,.78);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.qg{display:grid;grid-template-columns:minmax(220px,38%) 1fr}
+.qp{background:#1a1212 center/cover no-repeat;min-height:420px;position:relative}
+.qp.cake{display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 40%,rgba(255,90,60,.45),#1a0302 70%)}
+.qp.cake b{font-weight:800;font-size:clamp(30px,3.4vw,48px);line-height:.95}
+.qp .vtop{position:absolute}
+.qb{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:16px}
+.qb .osd{text-align:left;margin:0}
+.qb h3{font-weight:800;font-size:clamp(28px,3.4vw,48px);line-height:.95;letter-spacing:-.04em;text-shadow:-.03em 0 rgba(255,0,70,.55),.03em 0 rgba(0,210,255,.4)}
+.qb .qd{text-transform:none;font-size:clamp(15px,1.3vw,18px);line-height:1.5;color:#ffe4dc}
+.qb ul{list-style:none;display:grid;gap:8px;text-transform:none;font-size:14px;line-height:1.45;color:var(--dim)}
+.qb ul li{padding-left:18px;position:relative}.qb ul li::before{content:"▶";position:absolute;left:0;color:var(--accent);font-size:10px;top:3px}
+.qb .qpr{border:1px dashed rgba(255,43,43,.6);padding:14px 16px}
+.qb .qpr ul{color:var(--text)}
+.qb .qa{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.qx{position:sticky;top:0;float:right;z-index:3;width:46px;height:46px;background:#0e0b0b;border-left:1px solid var(--line);border-bottom:1px solid var(--line);font-size:20px}
+.qx:hover{color:var(--accent)}
+@media (max-width:700px){.qg{grid-template-columns:1fr}.qp{min-height:0;aspect-ratio:4/3}}
 /* mobile */
 @media (max-width:990px){
   .brand .pw,.ncta{display:none}
@@ -390,7 +418,7 @@ html.rm .rv{opacity:1;transform:none}
 
 <section class="sec" id="quests" aria-label="Квесты">
   <h2 class="bigh" data-dec=".06">КВЕСТЫ <em>13</em></h2>
-  <div class="car" id="car" data-bub="ТЯНИ"></div>
+  <div class="car" id="car" data-bub="ЛИСТАЙ"></div>
   <div class="carnav"><button type="button" id="cprev" aria-label="Предыдущий квест"><svg class="ic" viewBox="0 0 16 16" style="transform:scaleX(-1)"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button><button type="button" id="cnext" aria-label="Следующий квест"><svg class="ic" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button></div>
 </section>
 
@@ -440,6 +468,7 @@ html.rm .rv{opacity:1;transform:none}
     </div>
   </div>
 </section>
+<dialog id="qd" aria-labelledby="qdt"><button type="button" class="qx" id="qx" aria-label="Закрыть">✕</button><div class="qg"><div class="qp" id="qdp"><div class="vtop"><b>VHS</b><span>HI-FI STEREO</span></div></div><div class="qb"><span class="osd" id="qdo">▶ PLAY</span><h3 id="qdt"></h3><p class="qd" id="qdd"></p><ul id="qdf"></ul><div class="qpr"><ul id="qdpr"></ul></div><div class="qa"><a class="btn" href="#book" id="qdb">ЗАБРОНИРОВАТЬ</a><a class="btn gh" id="qdw" target="_blank" rel="noopener">WHATSAPP</a><a class="btn gh" href="#places" id="qdm">НА КАРТЕ</a></div></div></div></dialog>
 <footer><span><b>QUEST <em>13</em></b> · АСТАНА</span><span>БОРИЛИ 9 · САРЫАРКА 3 · СЕЙФУЛЛИНА 5</span><a href="tel:+77780141413">+7 778 014 1413</a></footer>
 </main>
 
@@ -460,12 +489,12 @@ function setVh(){document.documentElement.style.setProperty('--vh',innerHeight*.
 var P={whitedress:[.45,.38],freddy:[.42,.3],redhair:[.52,.42],doll:[.48,.38],maidbow:[.5,.38],candle:[.5,.36],maidsit:[.42,.46],crouch:[.55,.3]};
 var HERO=['whitedress','freddy','redhair','doll','maidbow','candle'];
 var QUESTS=[
- {t:'Ночной визит',pl:'Борили 9',img:'night.jpg',pr:'цена по запросу',price:function(){return null}},
- {t:'Кошмар на улице Вязов',pl:'Сарыарка 3',img:'freddy.jpg',pr:'от 5 000 ₸/чел',price:function(n){return n===2?14000:n===3?17000:n>=4?5000*n:null}},
- {t:'Тайна Аннабель',pl:'Сейфуллина 5',img:'anna.jpg',pr:'цена по запросу',price:function(){return null}},
- {t:'Фредди + Мафия',pl:'Сарыарка 3',img:'freddy.jpg',pr:'10 000 ₸/чел, от 4',tag:'КОМБО',min:4,price:function(n){return n>=4?10000*n:null}},
- {t:'Аннабель + кинорум',pl:'Сейфуллина 5',img:'anna.jpg',pr:'10 000 ₸/чел, от 4',tag:'КОМБО',min:4,price:function(n){return n>=4?10000*n:null}},
- {t:'Для именинников',pl:'все площадки',cake:1,pr:'−10% или вход бесплатно',price:function(){return null}}
+ {t:'Ночной визит',pl:'Борили 9',pi:0,d:'Вы смотрите в лицо зла. Зло смотрит на вас в ответ.',f:['Психиатрическая лечебница, 2 этажа','Ежедневно с 12:00 до 01:30 по предварительной записи','Рейтинг филиала в 2ГИС: 4.9 (2798 оценок)'],img:'night.jpg',pr:'цена по запросу',price:function(){return null}},
+ {t:'Кошмар на улице Вязов',pl:'Сарыарка 3',pi:1,d:'У вас есть 1 час, чтобы проснуться от кошмарного сна. Найдите способ остановить Фредди и выбраться.',f:['Проспект Сарыарка 3, цокольный этаж','Ежедневно с 11:00 до 01:00','Рейтинг филиала в 2ГИС: 4.9 (974 оценки)'],pl2:['2 человека: 14 000 ₸','3 человека: 17 000 ₸','От 4 человек: 5 000 ₸ с человека'],img:'freddy.jpg',pr:'от 5 000 ₸/чел',price:function(n){return n===2?14000:n===3?17000:n>=4?5000*n:null}},
+ {t:'Тайна Аннабель',pl:'Сейфуллина 5',pi:2,d:'Её тайна скрыта во тьме. Ты выберешься или останешься с ней навсегда?',f:['Сейфуллина 5','Время работы уточняйте при брони','Рейтинг филиала в 2ГИС: 4.9 (481 оценка)'],img:'anna.jpg',pr:'цена по запросу',price:function(){return null}},
+ {t:'Фредди + Мафия',pl:'Сарыарка 3',pi:1,d:'Комбо: квест «Кошмар на улице Вязов» и игра в мафию.',f:['Проспект Сарыарка 3, цокольный этаж','Ежедневно с 11:00 до 01:00'],pl2:['10 000 ₸ с человека','Для команды от 4 человек'],img:'freddy.jpg',pr:'10 000 ₸/чел, от 4',tag:'КОМБО',min:4,price:function(n){return n>=4?10000*n:null}},
+ {t:'Аннабель + кинорум',pl:'Сейфуллина 5',pi:2,d:'Комбо: квест «Тайна Аннабель» и кинорум с актёрами.',f:['Сейфуллина 5','Время работы уточняйте при брони'],pl2:['10 000 ₸ с человека','Для команды от 4 человек'],img:'anna.jpg',pr:'10 000 ₸/чел, от 4',tag:'КОМБО',min:4,price:function(n){return n>=4?10000*n:null}},
+ {t:'Для именинников',pl:'все площадки',d:'Празднуете день рождения? Выберите один из двух подарков для команды.',f:['Борили 9 · Сарыарка 3 · Сейфуллина 5','Условия уточняйте при брони'],pl2:['Скидка 10% на всю команду','или именинник заходит бесплатно'],cake:1,pr:'−10% или вход бесплатно',price:function(){return null}}
 ];
 var PANELS=[
  {w:'<em>3</em>',c:'ПЛОЩАДКИ В АСТАНЕ:<br>БОРИЛИ 9, САРЫАРКА 3,<br>СЕЙФУЛЛИНА 5.',ph:'whitedress'},
@@ -594,7 +623,7 @@ addEventListener('keydown',function(e){if(state==='hero'&&entered&&(e.key==='Ent
 /* ---------- курсор-пузырь ---------- */
 var bubE=$('#bub'),bubT=$('#bubt'),mx=-200,my=-200,bx=-200,by=-200,bubCur=null;
 addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;var t=e.target.closest&&e.target.closest('[data-bub]');bub(t&&(state!=='diving')?t.dataset.bub:null)},{passive:true});
-function bub(txt){if(txt===bubCur)return;bubCur=txt;if(txt){bubT.textContent=txt;bubE.classList.add('on');setTimeout(function(){decode(bubT,.03,.2)},50)}else bubE.classList.remove('on')}
+function bub(txt){if(txt===bubCur)return;bubCur=txt;if(txt){bubT.textContent=txt;bubT._sp=0;bubE.classList.add('on');setTimeout(function(){decode(bubT,.03,.2)},50)}else bubE.classList.remove('on')}
 
 /* ---------- меню ---------- */
 var menu=$('#menu'),tab=$('#tab');
@@ -647,10 +676,13 @@ $$('.pdown').forEach(function(b){b.addEventListener('click',function(){var i=+b.
 /* ---------- карусель ---------- */
 var car=$('#car'),cells=[],ci=1,cx=0,cv=0,drag=null;
 QUESTS.forEach(function(q,i){var c=document.createElement('div');c.className='cell';
-  c.innerHTML='<div class="tape"><div class="spine"><span class="sp"></span></div><div class="pst'+(q.cake?' cake':'')+'"'+(q.img?' style="background-image:url('+q.img+')"':'')+'><div class="vtop"><b>VHS</b><span>HI-FI STEREO</span></div>'+(q.tag?'<span class="tag">'+q.tag+'</span>':'')+(q.cake?'<b>ДЕНЬ<br>РОЖДЕНИЯ<em>−10% или вход бесплатно</em></b>':'')+'<div class="vbot"><span class="vp"></span><em>▶ PLAY</em></div></div></div><div class="meta sm"><b></b><span></span></div><div class="cact"><a class="btn" href="#book">БРОНЬ</a><span class="sm dim" style="align-self:center"></span></div>';
+  c.innerHTML='<div class="tape"><div class="spine"><span class="sp"></span></div><div class="pst'+(q.cake?' cake':'')+'"'+(q.img?' style="background-image:url('+q.img+')"':'')+'><div class="vtop"><b>VHS</b><span>HI-FI STEREO</span></div>'+(q.tag?'<span class="tag">'+q.tag+'</span>':'')+(q.cake?'<b>ДЕНЬ<br>РОЖДЕНИЯ<em>−10% или вход бесплатно</em></b>':'')+'<div class="vbot"><span class="vp"></span><em>▶ PLAY</em></div></div></div><div class="meta sm"><b></b><span></span></div><div class="cact"><button type="button" class="btn op">ПОДРОБНЕЕ</button><a class="btn gh cbk" href="#book">БРОНЬ</a><span class="sm dim" style="align-self:center"></span></div>';
   c.querySelector('.sp').textContent='QUEST 13 · '+q.t.toUpperCase();c.querySelector('.vp').textContent=q.pl.toUpperCase();c.querySelector('.meta b').textContent=q.t;c.querySelector('.meta span').textContent=q.pl;c.querySelector('.cact span').textContent=q.pr;
-  c.querySelector('.btn').addEventListener('click',function(e){e.preventDefault();pick(i);go('book')});
-  c.addEventListener('click',function(){if(!drag||!drag.moved)sel(i)});
+  c.querySelector('.cbk').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();pick(i);go('book')});
+  c.querySelector('.op').addEventListener('click',function(e){e.stopPropagation();openQ(i)});
+  c.querySelector('.tape').setAttribute('role','button');c.querySelector('.tape').setAttribute('aria-label','Подробнее: '+q.t);c.querySelector('.tape').tabIndex=0;
+  c.querySelector('.tape').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(i);openQ(i)}});
+  c.addEventListener('click',function(){if(drag&&drag.moved)return;if(Math.round(cx)===i)openQ(i);else sel(i)});
   car.appendChild(c);cells.push(c)});
 function cw(){return cells[0].offsetWidth*1.12}
 function sel(i){ci=clamp(i,0,cells.length-1)}
@@ -660,7 +692,25 @@ addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag
 addEventListener('pointerup',function(){if(!drag)return;car.classList.remove('drag');if(drag.moved){ci=clamp(Math.round(cx),0,cells.length-1)}setTimeout(function(){drag=null},0)});
 var wheelLock=0;car.addEventListener('wheel',function(e){var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(Math.abs(d)<4)return;var n=ci+(d>0?1:-1);if(n<0||n>=cells.length)return;e.preventDefault();var now=performance.now();if(now-wheelLock<500)return;wheelLock=now;sel(n)},{passive:false});
 function carousel(dt){if(!drag||!drag.moved){cx+=(ci-cx)*(1-Math.pow(.91,dt/16.7))}var W=innerWidth,w=cw();
-  cells.forEach(function(c,i){var x=(i-cx)*w,a=clamp(x/W,-1,1),s=1-Math.abs(a)*.5,r=a*45;c.style.transform='translateX('+x+'px) scale('+s+') perspective('+W+'px) rotateY('+(-r)+'deg)';c.style.zIndex=100-Math.round(Math.abs(i-cx)*10);c.classList.toggle('sel',Math.round(cx)===i)})}
+  cells.forEach(function(c,i){var x=(i-cx)*w,a=clamp(x/W,-1,1),s=1-Math.abs(a)*.5,r=a*45;c.style.transform='translateX('+x+'px) scale('+s+') perspective('+W+'px) rotateY('+(-r)+'deg)';c.style.zIndex=100-Math.round(Math.abs(i-cx)*10);var on=Math.round(cx)===i;c.classList.toggle('sel',on);c.dataset.bub=on?'ОТКРЫТЬ':'ВЫБРАТЬ'})}
+
+/* ---------- окно квеста ---------- */
+var qd=$('#qd'),qOpen=-1;
+function li(arr){return arr.map(function(t){var l=document.createElement('li');l.textContent=t;return l})}
+function openQ(i){var q=QUESTS[i];qOpen=i;$('#qdt').textContent=q.t;$('#qdd').textContent=q.d||'';$('#qdo').textContent='▶ PLAY · '+q.pl.toUpperCase();
+  var p=$('#qdp');p.className='qp'+(q.cake?' cake':'');p.style.backgroundImage=q.img?'url('+q.img+')':'';p.querySelectorAll('b.ck').forEach(function(b){b.remove()});
+  if(q.cake){var b=document.createElement('b');b.className='ck';b.innerHTML='ДЕНЬ<br>РОЖДЕНИЯ';p.appendChild(b)}
+  var f=$('#qdf');f.innerHTML='';li(q.f||[]).forEach(function(l){f.appendChild(l)});
+  var pr=$('#qdpr');pr.innerHTML='';li(q.pl2||['Цена по запросу: администратор назовёт её при брони']).forEach(function(l){pr.appendChild(l)});
+  $('#qdw').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Здравствуйте! Хочу узнать про квест «'+q.t+'» ('+q.pl+').');
+  $('#qdm').style.display=q.pi==null?'none':'';
+  if(qd.showModal)qd.showModal();else qd.setAttribute('open','');requestAnimationFrame(function(){qd.classList.add('show')});bub(null)}
+function closeQ(){if(qOpen<0)return;qd.classList.remove('show');qOpen=-1;setTimeout(function(){if(qd.close)qd.close();else qd.removeAttribute('open')},RM?0:350)}
+$('#qx').addEventListener('click',closeQ);
+qd.addEventListener('click',function(e){if(e.target===qd)closeQ()});
+qd.addEventListener('cancel',function(e){e.preventDefault();closeQ()});
+$('#qdb').addEventListener('click',function(e){e.preventDefault();var i=qOpen;closeQ();pick(i);setTimeout(function(){go('book')},360)});
+$('#qdm').addEventListener('click',function(e){e.preventDefault();var q=QUESTS[qOpen];closeQ();mapOn=true;setPlace(q.pi);setTimeout(function(){go('places')},360)});
 
 /* ---------- галерея ---------- */
 var gal=$('#gal');Object.keys(P).forEach(function(k,i){var d=document.createElement('figure');d.className='gi';d.innerHTML='<span>КАМЕРА 0'+(i+1)+'</span><img loading="lazy" alt="Актёр Quest 13 в гриме" src="p-'+k+'.webp">';gal.appendChild(d)});
@@ -695,7 +745,7 @@ $('#form').addEventListener('submit',function(e){e.preventDefault();var ok=true,
 var fine=matchMedia('(hover:hover) and (pointer:fine)').matches,sT=scrollY,sC=scrollY,sOn=false;
 function maxY(){return document.documentElement.scrollHeight-innerHeight}
 function smoothTo(y){y=clamp(y,0,maxY());if(RM||!fine){scrollTo({top:y,behavior:RM?'auto':'smooth'});return}sC=scrollY;sT=y;sOn=true}
-addEventListener('wheel',function(e){if(state!=='site'||!fine||RM||e.ctrlKey||e.defaultPrevented)return;var d=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1);
+addEventListener('wheel',function(e){if(state!=='site'||qOpen>=0||!fine||RM||e.ctrlKey||e.defaultPrevented)return;var d=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1);
   if(!sOn){sC=scrollY;sT=scrollY}if(d<0&&sT<=2&&scrollY<=2)return;e.preventDefault();sT=clamp(sT+d,0,maxY());sOn=true},{passive:false});
 function smooth(dt){if(!sOn)return;if(Math.abs(scrollY-Math.round(sC))>3){sOn=false;return}sC+=(sT-sC)*(1-Math.pow(.8,dt/16.7));if(Math.abs(sT-sC)<.5){sC=sT;sOn=false}scrollTo(0,sC)}
 var rvIO=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
